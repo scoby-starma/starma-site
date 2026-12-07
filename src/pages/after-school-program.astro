@@ -2,11 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
 import SmsConsent from '../components/SmsConsent.astro';
-import { SCHOOLS } from '../config/site';
+import { SCHOOLS, SITE, LOCATIONS } from '../config/site';
 const schoolsFor = (k: string) => SCHOOLS.filter((s) => (s[2] as string[]).includes(k)).map((s) => s[0] as string);
 const title = "After School Program with School Pickup in Gainesville, FL | Star Martial Arts";
 const description = "Gainesville’s Best After School Program: pickup from 15 area schools, active supervision, enrichment, and martial arts twice a week. Pickup until 6:15 PM.";
-const schema = [{
+// Tells Google this is an after-school program with school pickup, run at both locations.
+const service = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "After School Program with School Pickup",
+  "serviceType": "After school program",
+  "description": description,
+  "url": `${SITE.url}/after-school-program/`,
+  "areaServed": { "@type": "City", "name": "Gainesville", "containedInPlace": { "@type": "State", "name": "Florida" } },
+  "audience": { "@type": "PeopleAudience", "audienceType": "School-aged children and their families" },
+  "provider": Object.values(LOCATIONS).map((l) => ({ "@id": `${SITE.url}${l.path}#business` })),
+};
+const schema = [service, {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
@@ -78,7 +90,7 @@ const schema = [{
 }];
 ---
 <BaseLayout title={title} description={description} image="/images/as1.webp" schema={schema} pageClass="pg-after">
-<section class="w kh"><div class="rv"><p class="bc"><a href="/">Home</a> / Programs / After School Program</p><p class="lab eb">Gainesville’s Best After School Program</p><h1 class="d" style="font-size:clamp(48px,7vw,88px);margin:16px 0 20px">Their school day ends. Their growth doesn’t.</h1><p style="font-size:19px;color:var(--m);max-width:560px">After the final school bell, a whole new world of opportunities begins. At Star Martial Arts, afternoons are filled with friendships, exciting activities, martial arts, and meaningful life lessons that help your child grow on and off the mat.</p><div class="btns" style="margin-top:28px"><a class="btn p" href="#as-tour">Schedule a Tour</a><a class="btn o" href="#as-pickup">Find Your School</a></div><div class="chips"><span>School Pickup Available</span><span>Martial Arts Included Twice Weekly</span><span>Pickup as Late as 6:15 PM</span></div></div>
+<section class="w kh"><div class="rv"><p class="bc"><a href="/">Home</a> / Programs / After School Program</p><h1 class="lab eb">Gainesville’s Best After School Program</h1><p class="d" style="font-size:clamp(48px,7vw,88px);margin:16px 0 20px">Their school day ends. Their growth doesn’t.</p><p style="font-size:19px;color:var(--m);max-width:560px">After the final school bell, a whole new world of opportunities begins. At Star Martial Arts, afternoons are filled with friendships, exciting activities, martial arts, and meaningful life lessons that help your child grow on and off the mat.</p><div class="btns" style="margin-top:28px"><a class="btn p" href="#as-tour">Schedule a Tour</a><a class="btn o" href="#as-pickup">Find Your School</a></div><div class="chips"><span>School Pickup Available</span><span>Martial Arts Included Twice Weekly</span><span>Pickup as Late as 6:15 PM</span></div></div>
 <div class="im rv has-bgi" style="height:auto;aspect-ratio:1/1;width:100%;max-width:600px;margin:0 auto;border-radius:12px;"><img class="bgi" src="/images/ash.webp" alt="Smiling children wearing paper-plate lion masks they made" width="1100" height="1100" fetchpriority="high" decoding="async" style="object-position:center 50%"></div></section>
 
 <section class="sec dk"><div class="w sty"><div class="ps rv"><div class="im has-bgi" style="position:relative;height:340px;border-radius:12px"><img class="bgi" src="/images/mt1.webp" alt="Matthias as a young StarMA student, holding up a green star patch" width="750" height="1000" loading="lazy" decoding="async" style="object-position:center 25%"><span class="tn">THEN</span></div><div class="im has-bgi" style="position:relative;height:340px;border-radius:12px"><img class="bgi" src="/images/mt2.webp" alt="Matthias today, smiling at a martial arts tournament with a medal and award sign" width="750" height="1000" loading="lazy" decoding="async" style="object-position:center 30%"><span class="tn">NOW</span></div></div>

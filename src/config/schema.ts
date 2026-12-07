@@ -21,7 +21,8 @@ export function locationSchema(key: keyof typeof LOCATIONS) {
   const l = LOCATIONS[key];
   return {
     '@context': 'https://schema.org',
-    '@type': 'SportsActivityLocation',
+    // A martial arts school that also runs an after-school program (ChildCare) at each location.
+    '@type': ['SportsActivityLocation', 'ChildCare'],
     '@id': `${SITE.url}${l.path}#business`,
     name: `${SITE.name} ${l.n}`,
     url: `${SITE.url}${l.path}`,
